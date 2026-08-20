@@ -48,7 +48,7 @@ func Gamma(z complex128, z0 float64) (Reflection, error) {
 	if err != nil {
 		return Reflection{}, err
 	}
-	return Reflection{
+	return bindGamma(n, Reflection{
 		Re:           real(g),
 		Im:           imag(g),
 		Mag:          mag,
@@ -58,7 +58,7 @@ func Gamma(z complex128, z0 float64) (Reflection, error) {
 		Z:            Rectangular(z),
 		Normalized:   n.Z,
 		Z0:           z0,
-	}, nil
+	}), nil
 }
 
 func ImpedanceFromGamma(g complex128, z0 float64) (complex128, error) {
