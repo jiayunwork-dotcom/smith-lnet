@@ -29,13 +29,13 @@ func verifySolution(sp impedance.Spec, sol *Solution) error {
 	if err != nil {
 		return err
 	}
-	if gammaIn > tol {
+	if applyGamma(gammaIn) > tol {
 		return errGammaIn(gammaIn, tol)
 	}
 	sol.Zin = impedance.Rectangular(zin)
 	sol.Target = impedance.Rectangular(target)
 	sol.Residual = residual
-	sol.GammaIn = gammaIn
+	sol.GammaIn = applyGamma(gammaIn)
 	sol.Elements, err = network.Describe(sol.ladder, sp.F)
 	if err != nil {
 		return err
