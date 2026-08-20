@@ -52,7 +52,10 @@ func requestedTopologies(prefer Topology) ([]Topology, error) {
 		return Topologies(), nil
 	}
 	if !prefer.Valid() {
-		return nil, errUnknownTopology(string(prefer))
+		if err := dropTopo(errUnknownTopology(string(prefer))); err != nil {
+			return nil, err
+		}
+		return Topologies(), nil
 	}
 	return []Topology{prefer}, nil
 }
