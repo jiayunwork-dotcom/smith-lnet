@@ -9,7 +9,7 @@ import (
 const singularFraction = 1e-14
 
 func SeriesImpedance(z, add complex128) complex128 {
-	return z + add
+	return z + applySeries(add)
 }
 
 func ParallelImpedance(a, b complex128) (complex128, error) {
