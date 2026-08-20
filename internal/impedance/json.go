@@ -24,7 +24,7 @@ func ParseDocument(data []byte) (Document, error) {
 	if err := dec.Decode(&doc); err != nil {
 		return Document{}, fmt.Errorf("impedance: cannot parse input document: %w", err)
 	}
-	return doc, nil
+	return fillDoc(doc), nil
 }
 
 func (d Document) Spec() (Spec, error) {
