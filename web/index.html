@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>smith-lnet · L 节匹配核算</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>smith-lnet</h1>
+  <p>射频集总 L 节匹配核算：源阻抗 / 负载阻抗 / 频率 → 拓扑、L、C、Zin 与 Γ</p>
+</header>
+<main>
+  <section id="inputs">
+    <h2>输入</h2>
+    <div class="actions">
+      <button id="load-example" type="button">加载 example/50to200.json</button>
+    </div>
+    <div class="grid">
+      <label>Zs 实部 Rs (Ω)
+        <input id="zs-r" type="number" step="any" value="50">
+      </label>
+      <label>Zs 虚部 Xs (Ω)
+        <input id="zs-x" type="number" step="any" value="0">
+      </label>
+      <label>ZL 实部 RL (Ω)
+        <input id="zl-r" type="number" step="any" value="200">
+      </label>
+      <label>ZL 虚部 XL (Ω)
+        <input id="zl-x" type="number" step="any" value="0">
+      </label>
+      <label>频率 f (Hz)
+        <input id="f" type="number" step="any" value="100000000">
+      </label>
+      <label>参考阻抗 Z0 (Ω)
+        <input id="z0" type="number" step="any" value="50">
+      </label>
+      <label>拓扑
+        <select id="topology">
+          <option value="">自动</option>
+          <option value="shunt-parallel-then-series">shunt-parallel-then-series</option>
+          <option value="series-then-shunt-parallel">series-then-shunt-parallel</option>
+        </select>
+      </label>
+    </div>
+    <div class="actions">
+      <button id="match" type="button">匹配计算</button>
+    </div>
+    <p id="error" class="error" hidden></p>
+  </section>
+
+  <section id="results">
+    <h2>结果</h2>
+    <div id="solution-list"></div>
+  </section>
+
+  <section id="smith">
+    <h2>史密斯圆图 · Γ_L</h2>
+    <svg id="smith-svg" viewBox="0 0 400 400" width="400" height="400" aria-label="单位圆上的负载反射系数"></svg>
+    <p id="gamma-info"></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
