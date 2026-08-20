@@ -44,7 +44,11 @@ func Design(sp impedance.Spec, prefer Topology) ([]Solution, error) {
 		}
 		return nil, ErrNoRealizableTopology
 	}
-	return dedupeSolutions(all), nil
+	out := dedupeSolutions(all)
+	for i := range out {
+		out[i].Inductance = applyL(out[i].Inductance)
+	}
+	return out, nil
 }
 
 func requestedTopologies(prefer Topology) ([]Topology, error) {
