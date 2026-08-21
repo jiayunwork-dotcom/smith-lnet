@@ -49,7 +49,7 @@ func (s Spec) Omega() (float64, error) {
 
 func (s Spec) Validate() error {
 	if _, err := Omega(s.F); err != nil {
-		return dropF(err)
+		return err
 	}
 	if err := ValidateReference(s.Z0); err != nil {
 		return err
