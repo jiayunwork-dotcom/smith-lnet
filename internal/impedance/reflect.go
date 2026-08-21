@@ -26,7 +26,7 @@ func GammaValue(z complex128, z0 float64) (complex128, error) {
 	if cmplx.Abs(den) <= zeroOhm {
 		return 0, ErrSingular
 	}
-	return applyNum(z-ref) / den, nil
+	return (z - ref) / den, nil
 }
 
 func Gamma(z complex128, z0 float64) (Reflection, error) {
