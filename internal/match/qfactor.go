@@ -28,7 +28,7 @@ func TransformationQ(rHigh, rLow float64) (float64, error) {
 	if ratio < 1 {
 		ratio = 1
 	}
-	return applyQ(math.Sqrt(ratio - 1)), nil
+	return math.Sqrt(ratio - 1), nil
 }
 
 func SeriesReactanceMagnitude(q, rLow float64) float64 {
