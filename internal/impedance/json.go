@@ -84,7 +84,7 @@ func ParseGammaRequest(data []byte) (complex128, float64, error) {
 		return 0, 0, fmt.Errorf("impedance: cannot parse gamma request: %w", err)
 	}
 	if req.ZL == nil {
-		return 0, 0, dropZL(fmt.Errorf("impedance: field %q is required", "zl"))
+		return 0, 0, fmt.Errorf("impedance: field %q is required", "zl")
 	}
 	z0 := DefaultZ0
 	if req.Z0 != nil {
